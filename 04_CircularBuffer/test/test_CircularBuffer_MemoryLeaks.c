@@ -5,23 +5,27 @@
 
 #define SMALL_BUFFER_CAPACITY   2
 
+
+static CIRCULARBUFFER_TYPE* Fake_Struct;
+
 void setUp(void)
 {
+    Fake_Struct = malloc(CircularBuffer_GetStructSize());
 }
 
 void tearDown(void)
 {
+    free(Fake_Struct);
 }
 
 void test_GivenCreatedBuffer_WhenDestroyIsCalled_ThenFreesInternalArrayAndStructInOrder(void)
 {
-    CIRCULARBUFFER_TYPE fake_struct;
     float fake_data[SMALL_BUFFER_CAPACITY];
     CIRCULARBUFFER_TYPE* buf;
 
     Memory_Allocate_ExpectAndReturn(
         sizeof(CIRCULARBUFFER_TYPE),
-        &fake_struct
+        Fake_Struct
     );
     Memory_Allocate_ExpectAndReturn(SMALL_BUFFER_CAPACITY * sizeof(float),
         fake_data
@@ -29,7 +33,7 @@ void test_GivenCreatedBuffer_WhenDestroyIsCalled_ThenFreesInternalArrayAndStruct
     buf = CircularBuffer_Create(sizeof(float), SMALL_BUFFER_CAPACITY);
 
     Memory_Deallocate_Expect(fake_data);
-    Memory_Deallocate_Expect(&fake_struct);
+    Memory_Deallocate_Expect(Fake_Struct);
     CircularBuffer_Destroy(&buf);
 }
 
@@ -44,12 +48,11 @@ void test_WhenStructAllocationFails_ThenReturnsNullWithoutLeaking(void)
 
 void test_WhenDataArrayAllocationFails_ThenFreesStructAndReturnsNull(void)
 {
-    CIRCULARBUFFER_TYPE fake_struct;
     CIRCULARBUFFER_TYPE* buf;
 
-    Memory_Allocate_ExpectAndReturn(sizeof(CIRCULARBUFFER_TYPE), &fake_struct);
+    Memory_Allocate_ExpectAndReturn(sizeof(CIRCULARBUFFER_TYPE), Fake_Struct);
     Memory_Allocate_ExpectAndReturn(SMALL_BUFFER_CAPACITY * sizeof(float), NULL);
-    Memory_Deallocate_Expect(&fake_struct);
+    Memory_Deallocate_Expect(Fake_Struct);
 
     buf = CircularBuffer_Create(
         sizeof(float),
