@@ -687,7 +687,7 @@ void test_GivenNullBuffer_WhenGetCapacity_ThenReturnZero(void)
     );
 }
 
-void test_GivenZeroCapacityBuffer_WhenGetCapacity_ThenReturnZero(void)
+void test_GivenOneCapacityBuffer_WhenGetCapacity_ThenReturnOne(void)
 {
     CIRCULARBUFFER_TYPE* buf;
 
