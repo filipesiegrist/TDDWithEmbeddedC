@@ -679,6 +679,26 @@ void test_WhenDestroyIsCalledWithNullAddress_ThenDoesNotCrash(void)
     CircularBuffer_Destroy(NULL);
 }
 
+void test_GivenNullBuffer_WhenGetCapacity_ThenReturnZero(void)
+{
+    TEST_ASSERT_EQUAL_UINT16(
+        0,
+        CircularBuffer_GetCapacity(NULL)
+    );
+}
+
+void test_GivenZeroCapacityBuffer_WhenGetCapacity_ThenReturnZero(void)
+{
+    CIRCULARBUFFER_TYPE* buf;
+
+    buf = CircularBuffer_Create(sizeof(float), 1);
+    
+    TEST_ASSERT_EQUAL_UINT16(
+        1,
+        CircularBuffer_GetCapacity(buf)
+    );
+}
+
 //! Creation boundary & zero-size checks
 
 //! Null pointer safety checks
