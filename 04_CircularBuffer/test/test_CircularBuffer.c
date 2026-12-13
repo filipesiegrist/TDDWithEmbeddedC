@@ -719,6 +719,14 @@ void test_GivenIntegerBuffer_WhenGetItemSize_ThenReturnSizeOfInt(void)
     );
 }
 
+void test_WhenGetStructSize_ThenReturnNonZeroSize(void)
+{
+    TEST_ASSERT_NOT_EQUAL(
+        0,
+        CircularBuffer_GetStructSize()
+    );
+}
+
 //! Creation boundary & zero-size checks
 
 //! Null pointer safety checks
