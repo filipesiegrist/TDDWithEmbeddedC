@@ -701,7 +701,7 @@ void test_GivenZeroCapacityBuffer_WhenGetCapacity_ThenReturnZero(void)
 
 void test_GivenNullBuffer_WhenGetItemSize_ThenReturnZero(void)
 {
-    TEST_ASSERT_EQUAL_UINT16(
+    TEST_ASSERT_EQUAL_size_t(
         0,
         CircularBuffer_GetItemSize(NULL)
     );
@@ -713,7 +713,7 @@ void test_GivenIntegerBuffer_WhenGetItemSize_ThenReturnSizeOfInt(void)
 
     buf = CircularBuffer_Create(sizeof(int), 1);
 
-    TEST_ASSERT_EQUAL_UINT16(
+    TEST_ASSERT_EQUAL_size_t(
         sizeof(int),
         CircularBuffer_GetItemSize(buf)
     );

@@ -81,7 +81,7 @@ uint16_t CircularBuffer_GetCapacity(const CIRCULARBUFFER_TYPE* buffer) {
     return buffer->Capacity;
 }
 
-uint16_t CircularBuffer_GetItemSize(const CIRCULARBUFFER_TYPE* buffer) {
+size_t CircularBuffer_GetItemSize(const CIRCULARBUFFER_TYPE* buffer) {
     if (buffer == NULL) return 0;
     return buffer->Item_Size;
 }
