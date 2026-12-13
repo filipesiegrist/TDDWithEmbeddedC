@@ -86,6 +86,10 @@ size_t CircularBuffer_GetItemSize(const CIRCULARBUFFER_TYPE* buffer) {
     return buffer->Item_Size;
 }
 
+size_t CircularBuffer_GetStructSize(void) {
+    return sizeof(CIRCULARBUFFER_TYPE);
+}
+
 bool CircularBuffer_Dequeue(CIRCULARBUFFER_TYPE* buffer, void* item) {
     if (item == NULL) return false;
     if (IsEmpty(buffer)) return false;
