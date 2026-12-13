@@ -707,6 +707,18 @@ void test_GivenNullBuffer_WhenGetItemSize_ThenReturnZero(void)
     );
 }
 
+void test_GivenIntegerBuffer_WhenGetItemSize_ThenReturnSizeOfInt(void)
+{
+    CIRCULARBUFFER_TYPE* buf;
+
+    buf = CircularBuffer_Create(sizeof(int), 1);
+
+    TEST_ASSERT_EQUAL_UINT16(
+        sizeof(int),
+        CircularBuffer_GetItemSize(buf)
+    );
+}
+
 //! Creation boundary & zero-size checks
 
 //! Null pointer safety checks
