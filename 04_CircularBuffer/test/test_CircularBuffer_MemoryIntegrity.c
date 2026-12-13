@@ -6,7 +6,7 @@
 
 #define MAX_TEST_SLOTS 10
 
-static CIRCULARBUFFER_TYPE Fake_Buffer_Struct;
+static CIRCULARBUFFER_TYPE* Fake_Buffer_Struct;
 static float Fake_Data_Array[MAX_TEST_SLOTS];
 
 static void* FakeMemory_Allocate(size_t size, int cmock_num_calls)
@@ -14,7 +14,7 @@ static void* FakeMemory_Allocate(size_t size, int cmock_num_calls)
     (void) size;
 
     if (cmock_num_calls == 0) {
-        return &Fake_Buffer_Struct;
+        return Fake_Buffer_Struct;
     }
 
     return Fake_Data_Array;
@@ -22,7 +22,9 @@ static void* FakeMemory_Allocate(size_t size, int cmock_num_calls)
 
 void setUp(void)
 {
-    memset(&Fake_Buffer_Struct, 0, sizeof(Fake_Buffer_Struct));
+    Fake_Buffer_Struct = malloc(CircularBuffer_GetStructSize());
+    
+    memset(Fake_Buffer_Struct, 0, CircularBuffer_GetStructSize());
     memset(Fake_Data_Array, 0, sizeof(Fake_Data_Array));
 
     Memory_Allocate_StubWithCallback(FakeMemory_Allocate);
@@ -30,6 +32,7 @@ void setUp(void)
 
 void tearDown(void)
 {
+    free(Fake_Buffer_Struct);
 }
 
 //! Fake Characterization tests
@@ -46,7 +49,7 @@ void test_FakeMemoryAllocate_WhenCalledTwice_ThenReturnsStructAndDataArrayPointe
     returned_array_ptr = Memory_Allocate(2 * sizeof(float));
 
     // Verify exact pointer addresses
-    TEST_ASSERT_EQUAL_PTR(&Fake_Buffer_Struct, returned_struct_ptr);
+    TEST_ASSERT_EQUAL_PTR(Fake_Buffer_Struct, returned_struct_ptr);
     TEST_ASSERT_EQUAL_PTR(Fake_Data_Array, returned_array_ptr);
 
     // Write directly through the returned pointers and inspect the fake internals
@@ -54,7 +57,7 @@ void test_FakeMemoryAllocate_WhenCalledTwice_ThenReturnsStructAndDataArrayPointe
     returned_array_ptr[0] = 10.0f;
     returned_array_ptr[1] = 20.0f;
 
-    TEST_ASSERT_EQUAL_UINT16(2, Fake_Buffer_Struct.Capacity);
+    TEST_ASSERT_EQUAL_UINT16(2, CircularBuffer_GetCapacity(Fake_Buffer_Struct));
     TEST_ASSERT_EQUAL_FLOAT(10.0f, Fake_Data_Array[0]);
     TEST_ASSERT_EQUAL_FLOAT(20.0f, Fake_Data_Array[1]);
     TEST_ASSERT_EQUAL_FLOAT(0.0f, Fake_Data_Array[2]);
