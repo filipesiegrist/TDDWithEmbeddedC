@@ -19,7 +19,9 @@ void CircularBuffer_Destroy(CIRCULARBUFFER_TYPE** buffer_ptr);
 
 bool CircularBuffer_IsEmpty(const CIRCULARBUFFER_TYPE* buffer);
 bool CircularBuffer_IsFull(const CIRCULARBUFFER_TYPE* buffer);
+
 uint16_t CircularBuffer_GetSize(const CIRCULARBUFFER_TYPE* buffer);
+uint16_t CircularBuffer_GetItemSize(const CIRCULARBUFFER_TYPE* buffer);
 uint16_t CircularBuffer_GetCapacity(const CIRCULARBUFFER_TYPE* buffer);
 
 bool CircularBuffer_Dequeue(CIRCULARBUFFER_TYPE* buffer, void* item);
